@@ -1,0 +1,49 @@
+ALGORITHM sum_distinct 
+VAR
+    A: array[1..4] of Integer = (3, 1, 7, 9);
+    B: array[1..5] of Integer = (2, 4, 1, 9, 3);
+    i, j, sum: Integer;
+    found: Boolean; 
+BEGIN
+   sum := 0; // initialisation somme =0
+    // Parcourir A et ajouter les éléments qui ne sont pas dans B
+    i := 1;
+    REPEAT
+        found := FALSE;
+        j := 1;
+        REPEAT
+            IF (A[i] = B[j]) THEN
+                found := TRUE;
+            END_IF;
+            j := j + 1;
+        UNTIL (found = TRUE) OR (j > 5);   // j>5 car B a 5 éléments
+
+        IF (found = FALSE) THEN
+            sum := sum + A[i];
+        END_IF;
+
+        i := i + 1;
+    UNTIL (i > 4);   // i>4 car A a 4 éléments
+
+    // Parcourir B et ajouter les éléments qui ne sont pas dans A
+    i := 1;
+    REPEAT
+        found := FALSE;
+        j := 1;
+        REPEAT
+            IF (B[i] = A[j]) THEN
+                found := TRUE;
+            END_IF;
+            j := j + 1;
+        UNTIL (found = TRUE) OR (j > 4);   // j>4 car A a 4 éléments
+
+        IF (found = FALSE) THEN
+            sum := sum + B[i];
+        END_IF;
+
+        i := i + 1;
+    UNTIL (i > 5);   // i>5 car B a 5 éléments
+
+    // A la fin, sum contient la somme des éléments distincts
+    write("Somme des éléments distincts =", sum);
+END
